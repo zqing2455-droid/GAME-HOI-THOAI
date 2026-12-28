@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game hội thoại HSK1 · Chọn game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .chon-game{max-width:980px;margin:0 auto;padding:28px 16px 40px}
+  .chon-game h1{color:var(--kem);font-size:clamp(26px,4vw,40px);margin:0 0 4px}
+  .chon-game h1 span{font-family:var(--f-han);display:block;font-size:.7em;opacity:.8}
+  .chon-game>p{color:#D9D2E6;margin:0 0 22px}
+  .luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .the-game{display:block;background:var(--kem);border-radius:20px;overflow:hidden;line-height:1.3;box-shadow:var(--bong);text-decoration:none;color:var(--chu);transition:transform .15s}
+  .the-game:hover{transform:translateY(-3px)}
+  .the-game img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+  .the-game .than{padding:14px 16px 16px}
+  .the-game b{display:block;font-size:19px;color:var(--do)}
+  .the-game small{display:block;color:#5a5470;margin-top:4px;line-height:1.45}
+  .the-game .nv{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .the-game .nv img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+  .the-game .tien-do{margin-top:10px;padding-bottom:2px;font-size:13px;color:#2E6B4F;font-weight:800}
+  .ghi-chu{color:#D9D2E6;font-size:14px;margin-top:26px;line-height:1.6}
+  .ghi-chu kbd{background:#4a4060;border-radius:5px;padding:1px 6px;color:#fff}
+</style>
+</head>
+<body>
+<main class="chon-game">
+  <h1>Game hội thoại HSK1 <span>汉语对话小游戏</span></h1>
+  <p>Mỗi game gồm 5 nhiệm vụ, mỗi nhiệm vụ là một cuộc nói chuyện với nhân vật trong sách. Chọn đúng câu đáp, xếp lại câu cuối để nhận Xu.</p>
+  <div class="luoi" id="luoi"></div>
+  <p class="ghi-chu">Trong game: bấm <kbd>E</kbd> hoặc chạm nhân vật để nói chuyện · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> chọn câu · chạm từng chữ để xem pinyin và nghĩa · nút 🔊 nghe lại, 文A xem dịch, 拼 ẩn/hiện pinyin.</p>
+</main>
+<script src="du-lieu/game-1.js"></script><script>var G1 = window.DU_LIEU;</script>
+<script src="du-lieu/game-2.js"></script><script>var G2 = window.DU_LIEU;</script>
+<script src="du-lieu/game-3.js"></script><script>var G3 = window.DU_LIEU;</script>
+<script>
+  [G1, G2, G3].forEach(function (g, i) {
+    var n = i + 1, nv = g.nhiem_vu, xong = 0, xu = 0;
+    try { var d = JSON.parse(localStorage.getItem("game-hoi-thoai-" + g.bai.ma) || "null"); if (d) { xong = (d.hoanThanh || []).length; xu = d.xu || 0; } } catch (e) {}
+    var av = {}; nv.forEach(function (m) { av[m.npc.ten] = m.npc.anh; });
+    document.getElementById("luoi").insertAdjacentHTML("beforeend",
+      '<a class="the-game" href="game-' + n + '.html">' +
+        '<img src="' + nv[0].dia_diem.anh + '" alt="">' +
+        '<div class="than"><b>Game ' + n + '</b><small>' + g.bai.ten + '</small>' +
+        '<div class="nv">' + Object.keys(av).map(function (k) { return '<img src="' + av[k] + '" title="' + k + '" alt="">'; }).join("") + '</div>' +
+        '<div class="tien-do">' + (xong ? 'Đã xong ' + xong + '/' + nv.length + ' nhiệm vụ · ' + xu + ' Xu' : nv.length + ' nhiệm vụ · chưa chơi') + '</div></div></a>');
+  });
+</script>
+</body>
+</html>

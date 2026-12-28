@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Game 1 · Bài 1–5 · Game hội thoại HSK1</title>
+<!-- Phông: Nunito cho tiếng Việt, Noto Serif SC cho chữ Hán (giống bong bóng game gốc).
+     Không có mạng thì trình duyệt tự dùng phông hệ thống, game vẫn chạy. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="ung-dung">
+
+  <!-- ===== HUD (thanh trên) ===== -->
+  <header class="hud">
+    <div class="hud-trai">
+      <button type="button" id="nut-thoat" class="nut-hong">Thoát</button>
+      <div class="noi"><b id="ten-noi">Phố chính</b><small id="tieu-de-bai">Học tiếng Trung</small></div>
+    </div>
+    <div class="hud-phai">
+      <span class="chip">📅 Hôm nay <b id="hom-nay">0/5</b></span>
+      <span class="chip">🪙 <b id="xu">0</b></span>
+      <button type="button" id="nut-am" class="chip nut" title="Bật/tắt âm">🔊</button>
+    </div>
+  </header>
+
+  <!-- ===== CẢNH: ảnh bài khoá NXB (dia_diem.anh) + chân dung NPC; nền CSS chỉ dùng khi không có ảnh ===== -->
+  <main id="canh" class="canh canh--pho-chinh">
+    <div class="troi"></div>
+    <div class="den-long"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="tuong">
+      <div class="bien" id="bien">唐人街</div>
+      <div class="cua-so"></div>
+      <div class="bang-gia" id="bang-gia"></div>
+    </div>
+    <div class="san"></div>
+    <div class="quay"><span class="xung">🥟🥟🥟</span></div>
+    <button type="button" id="npc" class="npc">
+      <span class="nhan-e" id="nhan-e" hidden></span>
+      <span class="hinh" id="npc-hinh">👩‍🍳</span>
+    </button>
+    <div id="nguoi-choi" class="nguoi-choi">🧒</div>
+    <div class="ban-ghe">🪑🪵🪑</div>
+
+    <div class="nhan-noi">
+      <span class="dang-o" id="nhan-dang-o">Phố chính</span>
+      <button type="button" class="ra-pho" id="nut-ra-pho" hidden>Ra phố</button>
+    </div>
+
+    <!-- thanh hội thoại (trên phải, thay cho HUD khi đang nói chuyện) -->
+    <div class="thanh-hoi-thoai" id="thanh-hoi-thoai" hidden>
+      ◇ <b class="npc-ten"></b> · <span class="nv-ten"></span>
+      <button type="button" id="nut-dong-hoi-thoai" title="Thoát hội thoại">×</button>
+    </div>
+
+    <!-- bong bóng NPC (trên phải) -->
+    <section class="bong-npc" id="bong-npc" hidden></section>
+
+    <!-- bảng "Bạn nói" (trên trái) -->
+    <section class="bang-ban-noi" id="bang-ban-noi" hidden></section>
+  </main>
+
+  <!-- ===== BẢNG NHIỆM VỤ (màn bắt đầu, bên phải) ===== -->
+  <aside class="bang-nhiem-vu" id="bang-nhiem-vu"></aside>
+
+  <!-- ===== HỘP: câu hỏi cuối (sắp xếp từ) ===== -->
+  <div class="mo-nen" id="hop-cau-cuoi" hidden></div>
+
+  <!-- ===== HỘP: kết quả ===== -->
+  <div class="mo-nen hop-kq" id="hop-ket-qua" hidden></div>
+
+  <!-- gợi ý nghĩa khi chạm từng từ -->
+  <div class="goi-y-nghia" id="goi-y-nghia" hidden></div>
+
+  <p class="chu-thich-phim">Phím tắt: <kbd>E</kbd> nói chuyện · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> chọn câu · <kbd>Esc</kbd> ra phố</p>
+</div>
+
+<!-- Thứ tự nạp: dữ liệu → luật → âm thanh → giao diện -->
+<script src="du-lieu/game-1.js"></script>
+<script src="js/tro-choi.js"></script>
+<script src="js/am-thanh.js"></script>
+<script src="js/giao-dien.js"></script>
+</body>
+</html>
