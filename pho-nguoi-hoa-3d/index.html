@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Phố người Hoa · Học tiếng Trung (bản mô phỏng)</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="canvas-3d"></canvas>
+<div id="nhan-3d"></div>
+<div id="man-mo"></div>
+
+<!-- HUD trên -->
+<header id="hud">
+  <div class="hud-trai">
+    <button type="button" id="nut-thoat" class="nut-hong">Thoát</button>
+    <div class="noi"><b id="ten-noi">Phố chính</b><small>Học tiếng Trung</small></div>
+  </div>
+  <div class="hud-phai">
+    <div class="hud-nhom">
+      <button type="button" class="chip nut hong" data-mo="nang-cap">👑 <span>Nâng cấp</span></button>
+      <button type="button" class="chip nut" data-mo="bang" title="Ẩn/hiện bảng nhiệm vụ">☷</button>
+      <button type="button" class="chip nut" data-mo="lich" title="Lịch học">📅<i class="cham" id="lich-cham"></i></button>
+      <span class="chip" title="Mục tiêu hôm nay">🎯 Hôm nay <b id="hom-nay">0/3</b></span>
+      <span class="chip" title="Xu">🪙 <b id="xu">3</b></span>
+      <button type="button" class="chip nut" data-mo="cai-dat" title="Cài đặt">⚙</button>
+    </div>
+    <button type="button" id="nut-kham-pha" class="nut-kham-pha">☰ <span>Khám phá</span></button>
+  </div>
+</header>
+
+<aside id="bang-nhiem-vu"></aside>
+<nav id="menu-kham-pha" hidden></nav>
+<aside id="bang-phu" hidden></aside>
+<button type="button" id="nut-ban-phim" title="Điều khiển">⌨️</button>
+
+<!-- hội thoại -->
+<div id="thanh-hoi-thoai" hidden><span class="ky">◇</span> <b class="npc-ten"></b> · <span class="nv-ten"></span> <button type="button" id="nut-dong-hoi-thoai" title="Thoát hội thoại">×</button></div>
+<div id="bong-npc" hidden></div>
+<div id="bang-ban-noi" hidden></div>
+
+<div id="hop-cau-cuoi" class="mo-nen" hidden></div>
+<div id="hop-ket-qua" class="mo-nen" hidden></div>
+<div id="hop-bai-hoc" class="mo-nen" hidden></div>
+<div id="hop-chung" class="mo-nen" hidden></div>
+<div id="goi-y-nghia" hidden></div>
+
+<script src="lib/three.min.js"></script>
+<script src="js/du-lieu.js"></script>
+<script src="js/am-thanh.js"></script>
+<script src="js/tro-choi.js"></script>
+<script src="js/the-gioi.js"></script>
+<script src="js/giao-dien.js"></script>
+</body>
+</html>
