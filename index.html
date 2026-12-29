@@ -29,6 +29,7 @@ a.cap.cho{opacity:.4;pointer-events:none}
 const CAP=[
   {ma:'hsk1',ten:'HSK 1',mo:'3 game · Bài 1–15 · 15 nhiệm vụ'},
   {ma:'hsk2',ten:'HSK 2',mo:'Sắp có',cho:true},
+  {ma:'pho-nguoi-hoa-3d',ten:'Phố người Hoa 3D',mo:'Mô phỏng game gốc · 5 nhiệm vụ · Three.js'},
 ];
 document.getElementById('luoi').innerHTML=CAP.map(c=>
   `<a class="cap${c.cho?' cho':''}" href="${c.ma}/"><b>${c.ten}</b><span>${c.mo}</span></a>`).join('');
